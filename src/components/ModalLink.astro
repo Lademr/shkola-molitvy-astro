@@ -2,40 +2,62 @@
 // ModalLink.astro
 const { slug, text } = Astro.props;
 const url = `/popups/${slug}/`;
+const id = `modal-${Math.random().toString(36).substring(2, 9)}`;
 ---
 
-<span class="modal-trigger" data-url={url}>{text}</span>
+<span class="modal-trigger" data-url={url} data-target={id}>{text}</span>
 
-<dialog id="my-modal" class="modal">
+<dialog id={id} class="modal">
   <div class="modal-content">
-    <button class="close-btn" onclick="this.closest('dialog').close()">×</button>
-    <div id="modal-body">Загрузка...</div>
+    
+    <div class="modal-header">
+      <button class="theme-btn">🌙 Тёмная</button>
+      <button class="close-btn">×</button>
+    </div>
+
+    <div class="modal-body-content">Загрузка...</div>
   </div>
 </dialog>
 
 <script>
   document.querySelectorAll('.modal-trigger').forEach(trigger => {
-    trigger.addEventListener('click', async () => {
-      const dialog = document.getElementById('my-modal');
-      const body = document.getElementById('modal-body');
+    trigger.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const targetId = trigger.getAttribute('data-target');
+      const dialog = document.getElementById(targetId);
+      if (!dialog) return;
+
+      const body = dialog.querySelector('.modal-body-content');
       const url = trigger.getAttribute('data-url');
 
-      // Показываем окно сразу
       dialog.showModal();
+      body.innerHTML = 'Загрузка...';
       
       try {
         const response = await fetch(url);
         const html = await response.text();
-        
-        // Вытаскиваем только содержимое <main> из загруженной страницы
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
         const articleContent = doc.querySelector('main') || doc.body;
-        
         body.innerHTML = articleContent.innerHTML;
       } catch (e) {
         body.innerHTML = '<p>Ошибка загрузки статьи.</p>';
       }
+    });
+  });
+
+  document.querySelectorAll('.close-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.closest('dialog').close();
+    });
+  });
+
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const dialog = btn.closest('dialog');
+      const content = dialog.querySelector('.modal-content');
+      content.classList.toggle('dark-theme');
+      btn.innerHTML = content.classList.contains('dark-theme') ? '☀️ Светлая' : '🌙 Тёмная';
     });
   });
 </script>
@@ -46,30 +68,142 @@ const url = `/popups/${slug}/`;
     text-decoration: underline;
     cursor: pointer;
   }
+
   .modal {
     border: none;
     border-radius: 8px;
-    max-width: 600px;
+    max-width: 700px;
     width: 90%;
+    height: 85vh;
+    max-height: 85vh;
     padding: 0;
   }
+  
   .modal::backdrop {
-    background: rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.6);
   }
+
   .modal-content {
-    padding: 2rem;
-    position: relative;
-    background-color: white; /* Если у вас темная тема, поменяйте на #1a1a1a */
-    color: black;            /* И цвет текста соответственно */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: background-color 0.3s, color 0.3s;
+    background-color: #ffffff;
+    color: #111827;
   }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: inherit;
+    border-bottom: 1px solid rgba(150, 150, 150, 0.2);
+    flex-shrink: 0;
+  }
+
+  .modal-body-content {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex-grow: 1;
+  }
+
   .close-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
     background: none;
     border: none;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     cursor: pointer;
     color: inherit;
+    line-height: 1;
+    padding: 0;
+    transition: opacity 0.2s;
+  }
+  .close-btn:hover { opacity: 0.7; }
+
+  .theme-btn {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #000;
+  }
+
+  /* =========================================
+     МАГИЯ ЦВЕТОВ ДЛЯ СВЕТЛОЙ ТЕМЫ (:global)
+     ========================================= */
+  .modal-content:not(.dark-theme) {
+    background-color: #ffffff;
+    color: #111827;
+  }
+
+  /* 1. Делаем весь текст черным, перебивая все классы из HTML */
+  .modal-content:not(.dark-theme) :global(*) {
+    color: #111827 !important;
+  }
+
+  /* 2. Перекрашиваем темные фоны блоков в светло-серые */
+  .modal-content:not(.dark-theme) :global(details),
+  .modal-content:not(.dark-theme) :global(blockquote),
+  .modal-content:not(.dark-theme) :global(.bg-brand-900\/60),
+  .modal-content:not(.dark-theme) :global(.bg-brand-800\/60),
+  .modal-content:not(.dark-theme) :global(.bg-accent-950\/40),
+  .modal-content:not(.dark-theme) :global(.bg-red-950\/20),
+  .modal-content:not(.dark-theme) :global(.bg-orange-950\/20),
+  .modal-content:not(.dark-theme) :global(.bg-gray-900\/20),
+  .modal-content:not(.dark-theme) :global(.bg-green-950\/20) {
+    background-color: #f3f4f6 !important; /* Светлый фон */
+    border-color: #d1d5db !important;      /* Светлая рамка */
+  }
+
+  /* 3. Делаем заголовки аккордеонов чуть темнее для контраста */
+  .modal-content:not(.dark-theme) :global(summary) {
+    background-color: #e5e7eb !important;
+    color: #111827 !important;
+  }
+
+  /* 4. Ссылки делаем синими */
+  .modal-content:not(.dark-theme) :global(a) {
+    color: #2563eb !important;
+  }
+
+  /* 5. Убираем бледные выделения (strong) */
+  .modal-content:not(.dark-theme) :global(strong) {
+    color: #000000 !important;
+  }
+
+
+  /* =========================================
+     ЦВЕТА ДЛЯ ТЕМНОЙ ТЕМЫ
+     ========================================= */
+  .modal-content.dark-theme {
+    background-color: #1a1a1a;
+    color: #f3f4f6;
+  }
+
+  .modal-content.dark-theme :global(*) {
+    color: #f3f4f6 !important;
+  }
+
+  .modal-content.dark-theme :global(details),
+  .modal-content.dark-theme :global(blockquote) {
+    background-color: #1f2937 !important;
+    border-color: #374151 !important;
+  }
+
+  .modal-content.dark-theme :global(summary) {
+    background-color: #374151 !important;
+  }
+
+  .modal-content.dark-theme :global(a) {
+    color: #60a5fa !important;
+  }
+
+  .dark-theme .theme-btn {
+    background: #333;
+    border-color: #555;
+    color: #fff;
   }
 </style>

@@ -4,16 +4,22 @@ import { getCollection } from 'astro:content';
 export async function getStaticPaths() {
   const popups = await getCollection('popups');
   return popups.map(entry => ({
-    params: { slug: entry.id },
+    params: { slug: entry.slug },
     props: { entry },
   }));
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render(); // <-- Вот так правильно в Astro 4!
+const { Content } = await entry.render();
 ---
 
-<html>
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8"> <!-- Вот эта строчка исправляет кракозябры -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{entry.data.title}</title>
+  </head>
   <body>
     <main>
       <h2>{entry.data.title}</h2>
