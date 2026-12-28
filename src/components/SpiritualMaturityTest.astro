@@ -52,13 +52,13 @@
   </div>
 
   <div id="smt-result" class="smt-result mt-8">
-    <div class="smt-result-card">
+    <div class="rounded-xl border border-brand-200 bg-white/60 p-7 dark:border-brand-800 dark:bg-brand-900/40">
       <div class="text-center">
-        <div id="smt-total-score" class="smt-score">0</div>
-        <div id="smt-stage-label" class="smt-stage"></div>
-        <p id="smt-stage-desc" class="smt-desc"></p>
+        <div id="smt-total-score" class="font-serif text-5xl font-bold text-accent-500">0</div>
+        <div id="smt-stage-label" class="mt-1 text-lg font-semibold text-accent-700 dark:text-accent-300"></div>
+        <p id="smt-stage-desc" class="mx-auto mt-2 max-w-2xl text-sm text-brand-700 dark:text-brand-300"></p>
       </div>
-      <div id="smt-sphere-scores" class="smt-sphere-scores"></div>
+      <div id="smt-sphere-scores" class="my-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3"></div>
       <div id="smt-advice-area"></div>
     </div>
     <p class="mt-6 text-center text-sm text-brand-500 dark:text-brand-500">
@@ -68,6 +68,7 @@
 </div>
 
 <style is:global>
+  /* Только то, что нельзя выразить Tailwind-классами */
   #smt-root .smt-tab-btn {
     padding: 0.6rem 1.5rem;
     border-radius: 0.5rem;
@@ -93,84 +94,6 @@
   }
   :global(.dark) #smt-root .smt-tab-btn:hover:not(.active) {
     background: rgb(30 41 59);
-  }
-
-  #smt-root .smt-sphere-block {
-    background: rgba(255 255 255 / 0.6);
-    border: 1px solid rgb(226 232 240);
-    border-radius: 0.75rem;
-    padding: 1.25rem;
-    margin-bottom: 1.25rem;
-  }
-  :global(.dark) #smt-root .smt-sphere-block {
-    background: rgba(15 23 42 / 0.4);
-    border-color: rgb(30 41 59);
-  }
-
-  #smt-root .smt-sphere-title {
-    font-family: Literata, Georgia, serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: rgb(180 83 9);
-    margin-bottom: 0.9rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px dashed rgb(226 232 240);
-  }
-  :global(.dark) #smt-root .smt-sphere-title {
-    color: rgb(252 211 77);
-    border-color: rgb(30 41 59);
-  }
-
-  #smt-root .smt-question {
-    padding: 0.7rem 0;
-    border-bottom: 1px solid rgba(226 232 240 / 0.4);
-  }
-  #smt-root .smt-question:last-child { border-bottom: none; }
-
-  #smt-root .smt-question-text {
-    font-size: 0.95rem;
-    margin-bottom: 0.5rem;
-    color: rgb(15 23 42);
-  }
-  :global(.dark) #smt-root .smt-question-text { color: rgb(226 232 240); }
-
-  #smt-root .smt-scale {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-  }
-
-  #smt-root .smt-scale label {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.3rem 0.7rem;
-    border: 1px solid rgb(226 232 240);
-    border-radius: 0.375rem;
-    font-size: 0.8rem;
-    color: rgb(71 85 105);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  :global(.dark) #smt-root .smt-scale label {
-    border-color: rgb(30 41 59);
-    color: rgb(203 213 225);
-  }
-  #smt-root .smt-scale label:hover {
-    background: rgb(254 243 199);
-    border-color: rgb(245 158 11);
-  }
-  :global(.dark) #smt-root .smt-scale label:hover {
-    background: rgb(30 41 59);
-  }
-  #smt-root .smt-scale input[type="radio"] {
-    accent-color: rgb(245 158 11);
-    margin: 0;
-  }
-  #smt-root .smt-scale label:has(input:checked) {
-    background: rgb(245 158 11);
-    color: #fff;
-    border-color: rgb(245 158 11);
   }
 
   #smt-root .smt-btn-primary {
@@ -206,101 +129,16 @@
   #smt-root .smt-result { display: none; }
   #smt-root .smt-result.visible { display: block; }
 
-  #smt-root .smt-result-card {
-    background: rgba(255 255 255 / 0.6);
-    border: 1px solid rgb(226 232 240);
-    border-radius: 0.75rem;
-    padding: 1.75rem;
-  }
-  :global(.dark) #smt-root .smt-result-card {
-    background: rgba(15 23 42 / 0.4);
-    border-color: rgb(30 41 59);
-  }
-
-  #smt-root .smt-score {
-    font-family: Literata, Georgia, serif;
-    font-size: 3rem;
-    font-weight: 700;
-    color: rgb(245 158 11);
-    line-height: 1.2;
-  }
-
-  #smt-root .smt-stage {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: rgb(180 83 9);
-    margin-top: 0.25rem;
-  }
-  :global(.dark) #smt-root .smt-stage { color: rgb(252 211 77); }
-
-  #smt-root .smt-desc {
-    color: rgb(71 85 105);
-    font-size: 0.9rem;
-    max-width: 560px;
-    margin: 0.6rem auto 0;
-  }
-  :global(.dark) #smt-root .smt-desc { color: rgb(203 213 225); }
-
-  #smt-root .smt-sphere-scores {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.6rem;
-    margin: 1.25rem 0;
-  }
-
-  #smt-root .smt-sphere-score-item {
-    background: rgb(241 245 249);
-    border-radius: 0.5rem;
-    padding: 0.75rem;
-    text-align: center;
-  }
-  :global(.dark) #smt-root .smt-sphere-score-item { background: rgba(15 23 42 / 0.6); }
-
-  #smt-root .smt-sphere-score-item .smt-label {
-    font-size: 0.75rem;
-    color: rgb(71 85 105);
-    margin-bottom: 0.25rem;
-  }
-  :global(.dark) #smt-root .smt-sphere-score-item .smt-label { color: rgb(203 213 225); }
-
-  #smt-root .smt-sphere-score-item .smt-value {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: rgb(245 158 11);
-  }
-
-  #smt-root .smt-sphere-score-item.weak .smt-value { color: rgb(220 38 38); }
-  #smt-root .smt-sphere-score-item.weak { background: rgb(254 226 226); }
-  :global(.dark) #smt-root .smt-sphere-score-item.weak { background: rgba(127 29 29 / 0.3); }
-
-  #smt-root .smt-advice-block {
-    background: rgb(255 251 235);
-    border-radius: 0.5rem;
-    padding: 1rem 1.25rem;
-    margin-top: 1rem;
-  }
-  :global(.dark) #smt-root .smt-advice-block { background: rgba(69 26 3 / 0.5); }
-
-  #smt-root .smt-advice-block h4 {
-    color: rgb(245 158 11);
-    font-size: 0.95rem;
-    margin-bottom: 0.5rem;
-  }
-
-  #smt-root .smt-advice-block p,
-  #smt-root .smt-advice-block li {
-    font-size: 0.88rem;
-    color: rgb(71 85 105);
-  }
-  :global(.dark) #smt-root .smt-advice-block p,
-  :global(.dark) #smt-root .smt-advice-block li { color: rgb(203 213 225); }
-
-  #smt-root .smt-advice-block ul {
-    margin: 0.5rem 0 0 1.1rem;
-  }
-  #smt-root .smt-advice-block li { margin-bottom: 0.25rem; }
-
   #smt-root .hidden { display: none !important; }
+
+  #smt-root .smt-scale label:has(input:checked) {
+    background-color: rgb(245 158 11);
+    border-color: rgb(245 158 11);
+    color: #fff;
+  }
+  #smt-root .smt-scale label:has(input:checked) span {
+    color: #fff;
+  }
 </style>
 
 <script>
@@ -379,12 +217,17 @@
     if (!container) return;
     let html = '';
     spheres.forEach((sphere, si) => {
-      html += `<div class="smt-sphere-block"><div class="smt-sphere-title">Сфера ${si+1}. ${sphere.name}</div>`;
+      html += `<div class="mb-5 rounded-xl border border-brand-200 bg-white/60 p-5 dark:border-brand-800 dark:bg-brand-900/40">`;
+      html += `<div class="mb-4 border-b border-dashed border-brand-200 pb-2 font-serif text-lg font-bold text-accent-700 dark:border-brand-800 dark:text-accent-300">Сфера ${si+1}. ${sphere.name}</div>`;
       sphere.questions.forEach((q, qi) => {
         const name = `q_${gender}_${si}_${qi}`;
-        html += `<div class="smt-question"><div class="smt-question-text">${q}</div><div class="smt-scale">`;
+        html += `<div class="border-b border-brand-200/40 py-3 last:border-b-0">`;
+        html += `<div class="mb-2 text-sm text-brand-950 dark:text-brand-100">${q}</div>`;
+        html += `<div class="flex flex-wrap gap-2">`;
         [0,1,2,3].forEach(v => {
-          html += `<label><input type="radio" name="${name}" value="${v}"><span>${v}</span></label>`;
+          html += `<label class="smt-scale-label flex cursor-pointer items-center gap-1 rounded-md border border-brand-200 px-3 py-1.5 text-xs text-brand-700 transition-all hover:border-accent-500 hover:bg-accent-100 dark:border-brand-800 dark:text-brand-300 dark:hover:bg-brand-800">`;
+          html += `<input type="radio" name="${name}" value="${v}" class="accent-accent-500">`;
+          html += `<span>${v}</span></label>`;
         });
         html += `</div></div>`;
       });
@@ -452,7 +295,10 @@
       let sphereHtml = '';
       sphereScores.forEach(s => {
         const isWeak = s.score < 7;
-        sphereHtml += `<div class="smt-sphere-score-item ${isWeak ? 'weak' : ''}"><div class="smt-label">${s.name}</div><div class="smt-value">${s.score} / 12</div></div>`;
+        sphereHtml += `<div class="rounded-lg p-3 text-center ${isWeak ? 'bg-red-100 dark:bg-red-950/30' : 'bg-brand-100 dark:bg-brand-800/60'}">`;
+        sphereHtml += `<div class="mb-1 text-xs text-brand-700 dark:text-brand-300">${s.name}</div>`;
+        sphereHtml += `<div class="text-xl font-bold ${isWeak ? 'text-red-600 dark:text-red-400' : 'text-accent-500'}">${s.score} / 12</div>`;
+        sphereHtml += `</div>`;
       });
       sphereContainer.innerHTML = sphereHtml;
     }
@@ -462,7 +308,7 @@
 
     if (adviceArea) {
       if (weakSpheres.length === 0) {
-        adviceArea.innerHTML = `<div class="smt-advice-block"><h4>✨ Точка роста</h4><p>Все сферы выше 7 баллов. Ваша задача — не расслабляться в мелочах и отдавать жизнь для созидания других в Теле Христовом (Еф. 4:16).</p></div>`;
+        adviceArea.innerHTML = `<div class="mt-4 rounded-lg bg-accent-50 p-4 dark:bg-accent-950/30"><h4 class="mb-2 text-sm font-semibold text-accent-600 dark:text-accent-400">✨ Точка роста</h4><p class="text-sm text-brand-700 dark:text-brand-300">Все сферы выше 7 баллов. Ваша задача — не расслабляться в мелочах и отдавать жизнь для созидания других в Теле Христовом (Еф. 4:16).</p></div>`;
       } else {
         const adviceMap = {
           'Господство духа над разумом': 'Практика «обращения разума к духу» (Рим. 8:6): перед решением или в момент тревоги делайте паузу 10–15 секунд; принимайте Слово молитвенно, а не только как информацию (Ин. 6:63).',
@@ -475,7 +321,7 @@
           'Смирение воли и победа над тревогой': 'Сокрушение своеволия (Мф. 16:24): передавайте контроль Богу; просите волю твёрдой против греха и гибкой перед Духом.',
           'Жизнь в Теле и плодотворность': 'Служение из духа в единстве (Еф. 4:16; Мф. 18:19): не берите дел сверх силы духа; найдите 1–2 зрелых верующих для совместной молитвы и подотчётности.'
         };
-        let adviceHtml = '<div class="smt-advice-block"><h4>🎯 Ваша главная точка роста</h4><ul>';
+        let adviceHtml = '<div class="mt-4 rounded-lg bg-accent-50 p-4 dark:bg-accent-950/30"><h4 class="mb-2 text-sm font-semibold text-accent-600 dark:text-accent-400">🎯 Ваша главная точка роста</h4><ul class="ml-5 list-disc space-y-1 text-sm text-brand-700 dark:text-brand-300">';
         weakSpheres.forEach(s => {
           adviceHtml += `<li><strong>${s.name}</strong> (${s.score}/12): ${adviceMap[s.name] || 'Обратитесь к Писанию и молитве в этой сфере.'}</li>`;
         });
