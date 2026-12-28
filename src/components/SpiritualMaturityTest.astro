@@ -315,35 +315,28 @@
 
   // ========== ПОДБОР ПРОФИЛЯ ==========
   function determineProfile(total, sphereScores) {
-    // Приоритет 6: зрелость
     if (total >= 45) return profiles[5];
 
-    // Приоритет 4: младенец (низкий общий + провал совести/речи)
     const s2 = sphereScores[1]?.score ?? 0;
     const s4 = sphereScores[3]?.score ?? 0;
     if (total <= 24 && (s2 <= 5 || s4 <= 5)) return profiles[3];
 
-    // Профиль 1: перекос в разум (высокие сферы 2 и 5, низкие 1 и 4)
     const s1 = sphereScores[0]?.score ?? 0;
     const s5 = sphereScores[4]?.score ?? 0;
     if (s2 >= 8 && s5 >= 8 && s1 <= 5 && s4 <= 5) return profiles[0];
 
-    // Профиль 2: эмоциональный маятник (низкие 1 и 3)
     const s3 = sphereScores[2]?.score ?? 0;
     if (s1 <= 5 && s3 <= 5) return profiles[1];
 
-    // Профиль 3: активист (низкие 3 и 4, высокая активность)
     if (s3 <= 5 && s4 <= 6 && total >= 30) return profiles[2];
 
-    // Профиль 5: обессиленный (низкие 3 и 5, провал в сфере 2)
     if (s3 <= 5 && s5 <= 5 && s2 <= 3) return profiles[4];
 
-    // По общему диапазону
     for (const p of profiles) {
       if (total >= p.range[0] && total <= p.range[1]) return p;
     }
 
-    return profiles[1]; // fallback
+    return profiles[1];
   }
 
   function calculateResult() {
@@ -415,4 +408,66 @@
           <h3 class="mt-1 font-serif text-xl font-bold text-brand-950 dark:text-brand-50">${profile.title}</h3>
           <p class="mt-2 text-sm text-brand-700 dark:text-brand-300"><strong>Типичный рисунок:</strong> ${profile.signs}</p>
           <p class="mt-2 text-sm text-brand-700 dark:text-brand-300"><strong>В чём суть:</strong> ${profile.essence}</p>
-          <p class="mt-2 text-sm text-brand-700 dark:text-brand-300"><
+          <p class="mt-2 text-sm text-brand-700 dark:text-brand-300"><strong>Над чем работать:</strong> ${profile.work}</p>
+        </div>
+      `;
+    }
+
+    // ===== СОВЕТЫ ПО СЛАБЫМ СФЕРАМ =====
+    const weakSpheres = sphereScores.filter(s => s.score < 7).sort((a,b) => a.score - b.score).slice(0, 2);
+    const adviceArea = document.getElementById('smt-advice-area');
+    if (adviceArea) {
+      if (weakSpheres.length === 0) {
+        adviceArea.innerHTML = `<div class="mt-4 rounded-lg bg-accent-50 p-4 dark:bg-accent-950/30"><h4 class="mb-2 text-sm font-semibold text-accent-600 dark:text-accent-400">✨ Точка роста</h4><p class="text-sm text-brand-700 dark:text-brand-300">Все сферы выше 7 баллов. Ваша задача — не расслабляться в мелочах и отдавать жизнь для созидания других в Теле Христовом (Еф. 4:16).</p></div>`;
+      } else {
+        const adviceMap = {
+          'Господство духа над разумом': 'Практика «обращения разума к духу» (Рим. 8:6): перед решением или в момент тревоги делайте паузу 10–15 секунд; принимайте Слово молитвенно, а не только как информацию (Ин. 6:63).',
+          'Совесть и власть над плотью': 'Немедленное очищение (1 Ин. 1:9): вечерний 5-минутный аудит совести перед Богом; отказ от самооправдания; умерщвление конкретных импульсов тела верой в крест (Рим. 8:13).',
+          'Сокрушённая воля и стойкость': 'Сокрушение своеволия (Мф. 16:24): передавайте контроль Богу, не требуя немедленных эмоций; просите сделать волю твёрдой против греха и гибкой перед Духом.',
+          'Призвание в семье и отношениях': 'Отношения как школа преобразования (Еф. 5:18–25; Флп. 2:3): прекратите пытаться «исправить» близких силой души; наполняйтесь Духом через Слово и приносите трения в молитву.',
+          'Жизнь в Теле и служение': 'Служение из духа в единстве (Еф. 4:16; Мф. 18:19): не берите дел сверх силы духа; найдите 1–2 зрелых верующих для совместной молитвы и честной подотчётности.',
+          'Господство духа над эмоциями': 'Практика «обращения разума к духу» (Рим. 8:6): в момент эмоциональной волны делайте паузу 10–15 секунд; принимайте Слово молитвенно (Ин. 6:63).',
+          'Совесть, чистота и язык': 'Немедленное очищение (1 Ин. 1:9): вечерний аудит совести; отказ от самооправдания; умерщвление конкретных импульсов тела верой (Рим. 8:13).',
+          'Смирение воли и победа над тревогой': 'Сокрушение своеволия (Мф. 16:24): передавайте контроль Богу; просите волю твёрдой против греха и гибкой перед Духом.',
+          'Жизнь в Теле и плодотворность': 'Служение из духа в единстве (Еф. 4:16; Мф. 18:19): не берите дел сверх силы духа; найдите 1–2 зрелых верующих для совместной молитвы и подотчётности.'
+        };
+        let adviceHtml = '<div class="mt-4 rounded-lg bg-accent-50 p-4 dark:bg-accent-950/30"><h4 class="mb-2 text-sm font-semibold text-accent-600 dark:text-accent-400">🎯 Ваша главная точка роста</h4><ul class="ml-5 list-disc space-y-1 text-sm text-brand-700 dark:text-brand-300">';
+        weakSpheres.forEach(s => {
+          adviceHtml += `<li><strong>${s.name}</strong> (${s.score}/12): ${adviceMap[s.name] || 'Обратитесь к Писанию и молитве в этой сфере.'}</li>`;
+        });
+        adviceHtml += '</ul></div>';
+        adviceArea.innerHTML = adviceHtml;
+      }
+    }
+
+    const resultEl = document.getElementById('smt-result');
+    if (resultEl) {
+      resultEl.classList.add('visible');
+      resultEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function resetTest() {
+    document.querySelectorAll('#smt-root input[type="radio"]').forEach(r => { r.checked = false; });
+    document.getElementById('smt-result')?.classList.remove('visible');
+  }
+
+  // ========== ИНИЦИАЛИЗАЦИЯ ==========
+  function initSmt() {
+    if (!document.getElementById('smt-root')) return;
+    renderQuestions('men');
+    renderQuestions('women');
+
+    document.querySelectorAll('#smt-root .smt-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('smt-calc')?.addEventListener('click', calculateResult);
+    document.getElementById('smt-reset')?.addEventListener('click', resetTest);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSmt);
+  } else {
+    initSmt();
+  }
+</script>
