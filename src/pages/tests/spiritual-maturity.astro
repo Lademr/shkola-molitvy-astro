@@ -1,0 +1,30 @@
+---
+// src/pages/tests/spiritual-maturity.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SpiritualMaturityTest from '../../components/SpiritualMaturityTest.astro';
+
+const canonical = 'https://shkola-molitvy.ru/tests/spiritual-maturity';
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Библейский тест духовной зрелости',
+  description: 'Интерактивный тест духовной зрелости: увидеть, кто управляет вашей жизнью — дух, душа или плоть — и определить точку роста.',
+  url: canonical,
+  inLanguage: 'ru',
+}];
+---
+
+<BaseLayout
+  title="Библейский тест духовной зрелости — Школа Молитвы"
+  description="Интерактивный тест духовной зрелости: увидеть, кто управляет вашей жизнью — дух, душа или плоть — и определить точку роста."
+  canonical={canonical}
+  type="website"
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <nav class="mb-8 text-sm text-brand-600 dark:text-brand-400">
+      <a href="/blog" class="hover:underline">← Все статьи</a>
+    </
