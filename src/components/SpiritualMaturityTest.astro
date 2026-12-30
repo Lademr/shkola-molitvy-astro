@@ -1,87 +1,62 @@
 ---
-// src/components/SpiritualMaturityTest.astro
+import data from '../data/spiritual-maturity.json';
+import '../styles/smt-print.css';
 ---
 
 <div id="smt-root" class="smt-root">
   <header class="mb-8">
     <h2 class="font-serif text-2xl font-bold text-brand-950 sm:text-3xl dark:text-brand-50">
-      🧭 Библейский тест духовной зрелости
+      🧭 {data.meta.title}
     </h2>
-    <p class="mt-3 text-brand-600 dark:text-brand-400">
-      Честно увидеть, кто сейчас управляет вашей жизнью — возрождённый дух, душа или плоть — и определить точку роста.
-    </p>
+    <p class="mt-3 text-brand-600 dark:text-brand-400">{data.meta.subtitle}</p>
   </header>
 
-  <div class="mb-8 rounded-lg border-l-4 border-accent-500 bg-accent-50 p-5 dark:bg-accent-950/30">
-    <p class="font-semibold text-brand-900 dark:text-brand-100">📖 Библейское основание</p>
-    <p class="mt-2 text-sm text-brand-700 dark:text-brand-300">
-      Истинная духовность — не просто «быть хорошим человеком»: Писание различает три состояния человека — плотского, душевного и духовного (1 Кор. 2:14–15; 3:1–3). Внешне нравственный верующий может оставаться душевным, если источник его жизни — собственное «я», а не Дух.
-    </p>
-    <p class="mt-2 text-sm text-brand-700 dark:text-brand-300">
-      Человек сотворён как дух, душа и тело (1 Фес. 5:23). Божий порядок: Дух соединяется с нашим духом, дух направляет душу, душа управляет телом. Мерило роста — не стаж и не знания, а то, насколько вырос дух, очистилась совесть и увеличился Божий элемент внутри нас за счёт уменьшения нашего «я».
-    </p>
-  </div>
-
-  <!-- Инструкция с критериями выбора -->
-  <div class="mb-6 rounded-xl border border-brand-200 bg-white/60 p-5 dark:border-brand-800 dark:bg-brand-900/40">
-    <p class="text-sm text-brand-700 dark:text-brand-300">
-      <strong class="text-brand-900 dark:text-brand-100">Инструкция:</strong> Отвечайте честно перед Богом (Прит. 20:27), оценивая каждое утверждение по шкале от 0 до 3.
-    </p>
-    <p class="mt-2 text-sm text-brand-700 dark:text-brand-300">
-      При выборе балла ориентируйтесь не на то, <em>как вы выглядите со стороны</em>, а на то, <strong>что происходит внутри в момент давления</strong>.
-    </p>
-    <div class="mt-3 grid grid-cols-1 gap-2 text-sm text-brand-600 dark:text-brand-400 sm:grid-cols-2">
-      <div class="rounded-md bg-brand-50 p-3 dark:bg-brand-900/30">
-        <strong class="text-brand-800 dark:text-brand-200">0 — почти никогда</strong>
-        <p class="mt-1 text-xs">В критической ситуации первая реакция — вспышка раздражения, обида, контроль, спор, уход в себя или оправдание обстоятельствами. О духе вспоминаете постфактум.</p>
-      </div>
-      <div class="rounded-md bg-brand-50 p-3 dark:bg-brand-900/30">
-        <strong class="text-brand-800 dark:text-brand-200">1 — редко</strong>
-        <p class="mt-1 text-xs">Вы знаете правильные библейские ответы и иногда (в спокойной обстановке или после сильной проповеди) поступаете по духу. Но в быту и стрессе привычная часть души перехватывает управление.</p>
-      </div>
-      <div class="rounded-md bg-brand-50 p-3 dark:bg-brand-900/30">
-        <strong class="text-brand-800 dark:text-brand-200">2 — часто, но нестабильно</strong>
-        <p class="mt-1 text-xs">Вы уже различаете голос совести и тихое свидетельство интуиции, но ещё часто колеблетесь между духом и душевными привычками. На людях сдержанны, а дома «снимаете броню».</p>
-      </div>
-      <div class="rounded-md bg-brand-50 p-3 dark:bg-brand-900/30">
-        <strong class="text-brand-800 dark:text-brand-200">3 — почти всегда</strong>
-        <p class="mt-1 text-xs">Даже если внутри поднимается волна эмоций или тревожных мыслей, вы не действуете из них — сначала останавливаетесь, обращаетесь к духу и соглашаетесь со Святым Духом в совести и интуиции.</p>
-      </div>
+  <!-- Стартовый экран -->
+  <section id="smt-start" class="smt-start">
+    <div class="mb-6 rounded-lg border-l-4 border-accent-500 bg-accent-50 p-5 dark:bg-accent-950/30">
+      <p class="font-semibold text-brand-900 dark:text-brand-100">🙏 {data.prayerBeforeTest.title}</p>
+      <p class="mt-2 text-sm text-brand-700 dark:text-brand-300">{data.prayerBeforeTest.text}</p>
     </div>
-  </div>
 
-  <div class="mb-6 flex gap-2 justify-center">
-    <button type="button" class="smt-tab-btn active" data-tab="men">🛡 Для мужчин</button>
-    <button type="button" class="smt-tab-btn" data-tab="women">🌸 Для женщин</button>
-  </div>
-
-  <div id="smt-test-men" class="smt-test-panel">
-    <div id="smt-questions-men"></div>
-  </div>
-  <div id="smt-test-women" class="smt-test-panel hidden">
-    <div id="smt-questions-women"></div>
-  </div>
-
-  <div class="mt-8 flex flex-wrap justify-center gap-3">
-    <button type="button" class="smt-btn-primary" id="smt-calc">Показать результат</button>
-    <button type="button" class="smt-btn-secondary" id="smt-reset">Сбросить</button>
-  </div>
-
-  <div id="smt-result" class="smt-result mt-8">
-    <div class="rounded-xl border border-brand-200 bg-white/60 p-7 dark:border-brand-800 dark:bg-brand-900/40">
-      <div class="text-center">
-        <div id="smt-total-score" class="font-serif text-5xl font-bold text-accent-500">0</div>
-        <div id="smt-stage-label" class="mt-1 text-lg font-semibold text-accent-700 dark:text-accent-300"></div>
-        <p id="smt-stage-desc" class="mx-auto mt-2 max-w-2xl text-sm text-brand-700 dark:text-brand-300"></p>
-      </div>
-      <div id="smt-sphere-scores" class="my-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3"></div>
-      <div id="smt-profile-area"></div>
-      <div id="smt-advice-area"></div>
+    <div class="mb-6 rounded-xl border border-brand-200 bg-white/60 p-5 dark:border-brand-800 dark:bg-brand-900/40">
+      <p class="text-sm font-semibold text-brand-900 dark:text-brand-100">Вводные вопросы (обязательно)</p>
+      {data.introBlock.questions.map(q => (
+        <div class="mt-4">
+          <p class="mb-2 text-sm text-brand-800 dark:text-brand-200">{q.text}</p>
+          <div class="flex flex-wrap gap-2">
+            {q.options.map(o => (
+              <label class="smt-intro-label cursor-pointer rounded-md border border-brand-200 px-3 py-1.5 text-xs text-brand-700 hover:border-accent-500 dark:border-brand-800 dark:text-brand-300">
+                <input type="radio" name={`intro_${q.id}`} value={o.value} class="mr-1 accent-accent-500" />
+                {o.label}
+              </label>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p id="smt-intro-error" class="mt-3 hidden text-sm text-red-600">Пожалуйста, ответьте на все вводные вопросы.</p>
     </div>
-    <p class="mt-6 text-center text-sm text-brand-500 dark:text-brand-500">
-      Основано на 1 Кор. 2:14–15; 3:1–3; 1 Ин. 2:12–14; Евр. 4:12; 1 Фес. 5:23
-    </p>
-  </div>
+
+    <div class="flex justify-center">
+      <button type="button" id="smt-start-btn" class="smt-btn-primary">Начать тест</button>
+    </div>
+  </section>
+
+  <!-- Тест -->
+  <section id="smt-test" class="hidden">
+    <div class="mb-6 flex gap-2 justify-center">
+      <button type="button" class="smt-tab-btn active" data-tab="male">🛡 Для мужчин</button>
+      <button type="button" class="smt-tab-btn" data-tab="female">🌸 Для женщин</button>
+    </div>
+    <div id="smt-test-male"></div>
+    <div id="smt-test-female" class="hidden"></div>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <button type="button" class="smt-btn-primary" id="smt-calc">Показать результат</button>
+      <button type="button" class="smt-btn-secondary" id="smt-reset">Сбросить</button>
+    </div>
+  </section>
+
+  <!-- Результат -->
+  <section id="smt-result" class="smt-result mt-8"></section>
 </div>
 
 <style is:global>
@@ -123,6 +98,7 @@
     transition: background 0.2s;
   }
   #smt-root .smt-btn-primary:hover { background: rgb(217 119 6); }
+  #smt-root .smt-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
   #smt-root .smt-btn-secondary {
     padding: 0.75rem 2.25rem;
@@ -144,330 +120,350 @@
 
   #smt-root .smt-result { display: none; }
   #smt-root .smt-result.visible { display: block; }
-
   #smt-root .hidden { display: none !important; }
 
-  #smt-root .smt-scale label:has(input:checked) {
+  #smt-root .smt-scale-label:has(input:checked) {
     background-color: rgb(245 158 11);
     border-color: rgb(245 158 11);
     color: #fff;
   }
-  #smt-root .smt-scale label:has(input:checked) span {
+  #smt-root .smt-scale-label:has(input:checked) span {
     color: #fff;
   }
 </style>
 
 <script>
-  // ========== ДАННЫЕ ==========
-  const spheresMen = [
-    { name: "Господство духа над разумом", questions: [
-      "Принимая важное решение, я не полагаюсь только на расчёт и опыт, а сначала ищу тихого свидетельства и мира в духе.",
-      "Я умею пленять всякую мысль в послушание Христу и не позволяю тревоге или критицизму уводить разум от духа.",
-      "Читая Писание, я не просто накапливаю факты, но принимаю Слово в духе как пищу и жизнь.",
-      "В духовных разговорах я не пытаюсь победить в споре аргументами, а забочусь о передаче жизни Христа."
-    ]},
-    { name: "Совесть и власть над плотью", questions: [
-      "Когда совесть обличает меня даже в мелочах, я сразу признаю грех перед Богом и не ищу оправданий.",
-      "Я не оправдываю своё непослушание внешними обстоятельствами (занятостью, усталостью, поведением других).",
-      "Моё тело — слуга, а не господин: я дисциплинирую желания, глаза, язык и привычки.",
-      "В моменты искушения гневом или похотью я не просто сдерживаюсь волей, а обращаюсь к Духу и умерщвляю дела тела верой."
-    ]},
-    { name: "Сокрушённая воля и стойкость", questions: [
-      "Я способен признавать свою неправоту перед Богом и людьми, не защищая своё эго.",
-      "Моя воля твёрдая и гибкая: могу стоять за истину, но легко уступаю, если Дух показывает иной путь.",
-      "Я не выгораю и не бросаю молитву, когда исчезает эмоциональный подъём и наступает сухость.",
-      "Я владею своим духом в стрессе: не впадаю в замкнутость или агрессию, а приношу напряжение к Богу."
-    ]},
-    { name: "Призвание в семье и отношениях", questions: [
-      "Я проявляю любовь к жене и близким не только через обеспечение, но и через живое внимание и духовную заботу.",
-      "Когда в семье трения, я не иду на поводу у раздражения, а принимаю ситуации как инструмент Бога для моего преобразования.",
-      "Дома я не позволяю себе расслабляться в словах (критика, ворчание), храня чистоту речи.",
-      "Я ставлю нужды жены и детей выше собственного комфорта и умею уступать в неглавном ради мира."
-    ]},
-    { name: "Жизнь в Теле и служение", questions: [
-      "У меня есть регулярное, живое личное общение с Богом в духе, а не только внешнее исполнение обязанностей.",
-      "В служении я не действую из амбиций и желания признания, а сверяюсь с интуицией духа.",
-      "Я открыт к совету, исправлению и совместной молитве, не изолируясь в «одиночное христианство».",
-      "За последние месяцы во мне реально уменьшились проявления плоти и возросла жизнь Христа."
-    ]}
-  ];
+  import data from '../data/spiritual-maturity.json';
+  import {
+    scoreTest, classifyStage, classifyProfile, getTone, getSpecialScenario,
+    getPriorityBlock, getRedFlags, getSupports, getPlansToShow, getWeakSpheres,
+    getSphereDef, saveResult, loadResult, compareWithPrevious, formatDate,
+    type Gender, type TestResult
+  } from '../lib/spiritual-maturity';
 
-  const spheresWomen = [
-    { name: "Господство духа над эмоциями", questions: [
-      "Моя вера не зависит от настроения: когда нет эмоционального тепла, я всё равно продолжаю молиться и служить.",
-      "Я различаю тихое свидетельство Духа в духе и громкие порывы собственных чувств (обиду, тревогу, жалость к себе).",
-      "Встречаясь с неприятностями или критикой, я не позволяю эмоциям мгновенно захватить меня, а останавливаюсь, чтобы обратиться к духу.",
-      "Я не ищу Бога через телесные ощущения, а строю отношения с Ним на Слове и тихом общении в духе."
-    ]},
-    { name: "Совесть, чистота и язык", questions: [
-      "Когда совесть указывает на зависть или раздражение, я сразу каюсь и не оправдываю это «женской эмоциональностью».",
-      "Я обуздываю язык: не участвую в сплетнях, обсуждении недостатков других или жалобах даже в узком кругу.",
-      "Я не позволяю бытовым заботам, обидам или мыслям о внешнем поглощать моё сердце.",
-      "Чистоту и скромность внешнего вида я понимаю как почитание храма Духа, а не как способ самоутверждения."
-    ]},
-    { name: "Смирение воли и победа над тревогой", questions: [
-      "Я не пытаюсь контролировать всё силой своей воли, а доверяю Богу и учусь полагаться на Его время.",
-      "Вместо тревожных попыток «переделать» близких я несу их нужды в тайную молитву и отдаю Богу.",
-      "Я не сужу о духовных вещах торопливо, по первому впечатлению, а проверяю всё Словом и тихим ожиданием.",
-      "Моё внутреннее спокойствие держится на «сокровенном сердца человеке» (1 Пет. 3:4), а не на одобрении людей."
-    ]},
-    { name: "Призвание в семье и отношениях", questions: [
-      "Я не пытаюсь стать «идеальной» напряжением усилий, а наполняюсь Словом, позволяя Христу жить во мне.",
-      "В общении с мужем или близкими я говорю прямо и с любовью, не прибегая к обидам или манипуляциям.",
-      "Когда близкие не соответствуют моим ожиданиям, я не застреваю в критике, а принимаю это как школу роста.",
-      "Свою чуткость я использую под властью духа — для созидания мира и молитвы, а не для тревоги или вмешательства."
-    ]},
-    { name: "Жизнь в Теле и плодотворность", questions: [
-      "Мои отношения с Богом строятся на живом личном общении в духе, а не только на атмосфере собраний.",
-      "Я служу не ради похвалы или чувства нужности, а из тихого побуждения духа, оставаясь спокойной, если меня не оценили.",
-      "Я сохраняю единство с Телом, не создавая узких кружков, и открыта к духовной проверке зрелых верующих.",
-      "За последние месяцы во мне стало меньше суеты и обидчивости, а больше мира, кротости и самообладания."
-    ]}
-  ];
+  let currentGender: Gender = 'male';
+  let introAnswers: Record<string, string> = {};
 
-  let currentTab = 'men';
+  function esc(s: string): string {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-  // ========== ПРОФИЛИ ==========
-  const profiles = [
-    {
-      id: 1,
-      title: "«Хороший христианин в голове» (Перекос в разум)",
-      range: [28, 38],
-      signs: "Сфера 2 (Совесть/порядок) и Сфера 5 (Знания/служение) — высокие (8–10), а Сфера 1 (Господство духа над разумом) и Сфера 4 (Теплота в семье) — низкие (3–5).",
-      essence: "Вы дисциплинированный, рассудительный человек, хорошо знаете Писание и стараетесь поступать правильно. Но в любой ситуации ваш разум первым начинает всё анализировать, взвешивать и планировать. Вы можете много знать о Христе, но редко касаться Его в тихой интуиции духа.",
-      work: "Отвергать ведущую роль собственного интеллекта в духовных вопросах (Прит. 3:5–6; Ин. 6:63). Читать Библию не ради новых идей и аргументов, а молитвенно принимая Слово в дух. Перед принятием решений делать паузу: «Что говорит тихий мир в духе, а не только моя логика?»"
-    },
-    {
-      id: 2,
-      title: "«Эмоциональный маятник» (Зависимость от чувств)",
-      range: [24, 35],
-      signs: "Сфера 1 (Власть над эмоциями) и Сфера 3 (Стойкость в сухости) — низкие (2–5); Сфера 5 может быть средней (6–8), пока есть вдохновение.",
-      essence: "Ваша вера сильно привязана к ощущениям: когда есть «огонь любви», слёзы умиления и эмоциональный подъём — вы готовы на всё; когда наступает сухость или усталость — опускаете руки. Вы склонны торопиться под влиянием сиюминутного порыва и легко принимаете душевные переживания за прикосновение Духа.",
-      work: "Учиться «жизни обновлённой воли» — повиноваться Богу и молиться в дни сухости, когда нет никаких приятных чувств (2 Кор. 5:7; Лк. 22:42). Сдерживать эмоциональную торопливость и ждать тихого подтверждения в интуиции духа."
-    },
-    {
-      id: 3,
-      title: "«Активист на топливе своего „я“» (Перекос в волю и суета Марфы)",
-      range: [30, 40],
-      signs: "Высокая активность в делах, но Сфера 3 (Гибкость воли) — 3–5, Сфера 4 (Терпение в семье) — 4–6.",
-      essence: "Сильная воля и энергичность позволяют вам много делать для Бога и семьи, но внутри вы часто «хлопочете, много служа» и тревожитесь сердцем (Лк. 10:40). Вы плохо переносите ожидание, быстро раздражаетесь, когда близкие или коллеги не соответствуют вашим планам, а дела для Господа незаметно заслоняют Самого Господа.",
-      work: "Позволить кресту сокрушить упрямую природную волю (Гал. 2:20; 1 Кор. 14:32). Останавливаться, как только чувствуете внутреннюю спешку и суету, и не работать «сверх силы своего духа». Настоящая духовная воля — одновременно твёрдая перед грехом и мягкая, уступчивая перед Духом и братьями."
-    },
-    {
-      id: 4,
-      title: "«Закопчённая совесть и плотская борьба» (Этап младенца — 1 Кор. 3:1–3)",
-      range: [12, 24],
-      signs: "Проседает Сфера 2 (Совесть и власть над телом) (2–5) и Сфера 4 (Речь и отношения) (2–5).",
-      essence: "Вы искренне любите Христа, но в повседневности часто проигрываете раздражению, обидам, языку, лени или телесным желаниям. Главная ошибка — попытка сдерживать грех собственными обещаниями и напряжением воли вместо того, чтобы приносить конкретные проявления плоти под смерть креста через Святого Духа (Рим. 8:13). Из-за отложенного покаяния совесть теряет остроту, а радость общения с Богом угасает.",
-      work: "Ежедневное быстрое очищение совести (не копить «мелочи» до вечера) и честный отказ от самооправданий (1 Ин. 1:9; Рим. 8:13). Просить у зрелого наставника или «трио ответственности» поддержки в молитве и подотчётности."
-    },
-    {
-      id: 5,
-      title: "«Обессиленный и самоосуждающий» (Ложная пассивность и нападки на совесть)",
-      range: [18, 29],
-      signs: "Низкие баллы в Сфере 3 (Стойкость) и Сфере 5 (Живое общение и служение), при этом в Сфере 2 человек ставит себе 0–1 из-за постоянного чувства вины.",
-      essence: "Здесь возможны две скрытые ловушки: 1) человек путает голос совести (который указывает на конкретный грех и ведёт к покаянию через Кровь Христа) с навязчивым внутренним самоосуждением от врага, лишающим дерзновения; 2) или же, боясь ошибиться «душевностью», человек впал в пассивность: перестал сознательно использовать разум и волю, ожидая, что Бог будет двигать им как машиной.",
-      work: "Различать конкретное обличение совести и туманное обвинение врага (1 Ин. 3:21–22). Выйти из пассивности: занять активную позицию обновлённой воли, возгревать дух молитвой и использовать ум и волю как осознанных слуг Святого Духа (2 Тим. 1:6–7)."
-    },
-    {
-      id: 6,
-      title: "«Зрелый баланс и хождение в духе» (Этап юноши / отца — 1 Ин. 2:13–14)",
-      range: [45, 60],
-      signs: "Во всех пяти сферах по 8–12 баллов.",
-      essence: "Вы не просто «удобный и правильный» человек — вашим главным ориентиром стало тихое свидетельство жизни и мира в духе. Вы не подавляете свой разум, чувства и волю, но они занимают подчинённое место инструментов: дух слышит Бога, разум понимает, чувства выражают, а воля и тело воплощают. При этом вы сохраняете трезвость и не надеетесь на себя.",
-      work: "Хранить бдительность, чтобы после побед не вернуться к самоуверенности, и вкладывать свою зрелость в созидание других членов Тела Христова — помогая «младенцам» и «юношам» переходить от жизни в душе к жизни в духе (1 Кор. 10:12; Еф. 4:16)."
-    }
-  ];
-
-  // ========== РЕНДЕР ВОПРОСОВ ==========
-  function renderQuestions(gender) {
-    const spheres = gender === 'men' ? spheresMen : spheresWomen;
-    const container = document.getElementById(`smt-questions-${gender}`);
+  function renderQuestions(gender: Gender) {
+    const container = document.getElementById(`smt-test-${gender}`);
     if (!container) return;
+    const qs = (data.questions as any)[gender] as Array<{ id: string; sphere: string; text: string }>;
     let html = '';
-    spheres.forEach((sphere, si) => {
+    for (const sphere of data.spheres) {
+      const sphereQs = qs.filter(q => q.sphere === sphere.id);
+      const title = (sphere.title as any)[gender];
       html += `<div class="mb-5 rounded-xl border border-brand-200 bg-white/60 p-5 dark:border-brand-800 dark:bg-brand-900/40">`;
-      html += `<div class="mb-4 border-b border-dashed border-brand-200 pb-2 font-serif text-lg font-bold text-accent-700 dark:border-brand-800 dark:text-accent-300">Сфера ${si+1}. ${sphere.name}</div>`;
-      sphere.questions.forEach((q, qi) => {
-        const name = `q_${gender}_${si}_${qi}`;
+      html += `<div class="mb-4 border-b border-dashed border-brand-200 pb-2 font-serif text-lg font-bold text-accent-700 dark:border-brand-800 dark:text-accent-300">${esc(title)}</div>`;
+      for (const q of sphereQs) {
         html += `<div class="border-b border-brand-200/40 py-3 last:border-b-0">`;
-        html += `<div class="mb-2 text-sm text-brand-950 dark:text-brand-100">${q}</div>`;
+        html += `<div class="mb-2 text-sm text-brand-950 dark:text-brand-100">${esc(q.text)}</div>`;
         html += `<div class="flex flex-wrap gap-2">`;
-        [0,1,2,3].forEach(v => {
-          html += `<label class="smt-scale-label flex cursor-pointer items-center gap-1 rounded-md border border-brand-200 px-3 py-1.5 text-xs text-brand-700 transition-all hover:border-accent-500 hover:bg-accent-100 dark:border-brand-800 dark:text-brand-300 dark:hover:bg-brand-800">`;
-          html += `<input type="radio" name="${name}" value="${v}" class="accent-accent-500">`;
-          html += `<span>${v}</span></label>`;
-        });
+        for (const a of data.answerScale) {
+          html += `<label class="smt-scale-label flex cursor-pointer items-center gap-1 rounded-md border border-brand-200 px-3 py-1.5 text-xs text-brand-700 transition-all hover:border-accent-500 hover:bg-accent-100 dark:border-brand-800 dark:text-brand-300 dark:hover:bg-brand-800" title="${esc(a.description)}">`;
+          html += `<input type="radio" name="q_${q.id}" value="${a.value}" class="accent-accent-500"><span>${a.value} — ${esc(a.label)}</span></label>`;
+        }
         html += `</div></div>`;
-      });
+      }
       html += `</div>`;
-    });
+    }
     container.innerHTML = html;
   }
 
-  function switchTab(tab) {
-    currentTab = tab;
-    document.querySelectorAll('#smt-root .smt-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-    document.getElementById('smt-test-men')?.classList.toggle('hidden', tab !== 'men');
-    document.getElementById('smt-test-women')?.classList.toggle('hidden', tab !== 'women');
-    document.getElementById('smt-result')?.classList.remove('visible');
-  }
-
-  // ========== ПОДБОР ПРОФИЛЯ ==========
-  function determineProfile(total, sphereScores) {
-    if (total >= 45) return profiles[5];
-
-    const s2 = sphereScores[1]?.score ?? 0;
-    const s4 = sphereScores[3]?.score ?? 0;
-    if (total <= 24 && (s2 <= 5 || s4 <= 5)) return profiles[3];
-
-    const s1 = sphereScores[0]?.score ?? 0;
-    const s5 = sphereScores[4]?.score ?? 0;
-    if (s2 >= 8 && s5 >= 8 && s1 <= 5 && s4 <= 5) return profiles[0];
-
-    const s3 = sphereScores[2]?.score ?? 0;
-    if (s1 <= 5 && s3 <= 5) return profiles[1];
-
-    if (s3 <= 5 && s4 <= 6 && total >= 30) return profiles[2];
-
-    if (s3 <= 5 && s5 <= 5 && s2 <= 3) return profiles[4];
-
-    for (const p of profiles) {
-      if (total >= p.range[0] && total <= p.range[1]) return p;
-    }
-
-    return profiles[1];
-  }
-
-  function calculateResult() {
-    const gender = currentTab;
-    const spheres = gender === 'men' ? spheresMen : spheresWomen;
-    const prefix = gender === 'men' ? 'q_men' : 'q_women';
-
-    let total = 0;
-    const sphereScores = [];
-
-    for (let si = 0; si < spheres.length; si++) {
-      let sphereTotal = 0;
-      let answered = 0;
-      spheres[si].questions.forEach((_, qi) => {
-        const name = `${prefix}_${si}_${qi}`;
-        const selected = document.querySelector(`input[name="${name}"]:checked`);
-        if (selected) {
-          sphereTotal += parseInt(selected.value);
-          answered++;
-        }
-      });
-      if (answered < spheres[si].questions.length) {
-        alert(`Пожалуйста, ответьте на все вопросы в сфере ${si+1} («${spheres[si].name}»).`);
+  function startTest() {
+    introAnswers = {};
+    for (const q of data.introBlock.questions) {
+      const sel = document.querySelector(`input[name="intro_${q.id}"]:checked`) as HTMLInputElement | null;
+      if (!sel) {
+        document.getElementById('smt-intro-error')?.classList.remove('hidden');
         return;
       }
-      sphereScores.push({ name: spheres[si].name, score: sphereTotal });
-      total += sphereTotal;
+      introAnswers[q.id] = sel.value;
+    }
+    document.getElementById('smt-intro-error')?.classList.add('hidden');
+    document.getElementById('smt-start')?.classList.add('hidden');
+    document.getElementById('smt-test')?.classList.remove('hidden');
+    renderQuestions('male');
+    renderQuestions('female');
+  }
+
+  function renderResult() {
+    const answers: Record<string, number> = {};
+    for (const q of ((data.questions as any)[currentGender]) as Array<{ id: string }>) {
+      const sel = document.querySelector(`input[name="q_${q.id}"]:checked`) as HTMLInputElement | null;
+      if (!sel) {
+        alert('Пожалуйста, ответьте на все вопросы.');
+        return;
+      }
+      answers[q.id] = parseInt(sel.value, 10);
     }
 
-    let stageLabel, stageDesc;
-    if (total <= 24) {
-      stageLabel = 'Этап «Младенца во Христе»';
-      stageDesc = 'Жизнь в духе пока зарождается или заглушена делами плоти и привычками души. Вы искренне верующий, но питаетесь «молоком» и редко распознаёте прямое водительство Духа.';
-    } else if (total <= 44) {
-      stageLabel = 'Этап «Юноши»';
-      stageDesc = 'Вы уже знаете разницу между духом и душой, есть победы и живой опыт общения с Богом. Но в стрессе или конфликтах руль всё ещё легко перехватывает «внешний человек».';
-    } else {
-      stageLabel = 'Этап «Зрелости / Отца»';
-      stageDesc = 'Ваш дух занимает ведущее положение, совесть хранится в чистоте, а разум, чувства и воля в основном подчинены тихому водительству Духа. Главная задача — не впасть в самоуверенность и продолжать «уменьшаться».';
+    const { total, sphereScores } = scoreTest(answers, currentGender);
+    const stage = classifyStage(total);
+    const profile = classifyProfile(total, sphereScores);
+    const tone = getTone(introAnswers.experience);
+    const scenario = getSpecialScenario(introAnswers.experience, profile.id);
+    const priority = getPriorityBlock(introAnswers.devotion);
+    const redFlags = getRedFlags(sphereScores);
+    const supports = getSupports(sphereScores);
+    const plans = getPlansToShow(sphereScores, profile.id);
+    const weakSpheres = getWeakSpheres(sphereScores);
+
+    const prev = loadResult();
+    const result: TestResult = {
+      version: data.meta.version,
+      date: new Date().toISOString(),
+      gender: currentGender,
+      total, sphereScores,
+      profileId: profile.id,
+      stageId: stage.id,
+      tone,
+      intro: introAnswers
+    };
+    saveResult(result);
+    const comparison = compareWithPrevious(result, prev);
+
+    const isNewcomer = tone === 'encouraging';
+    const profileTitle = isNewcomer
+      ? (profile.title as any).newcomer
+      : (profile.title as any).mature;
+    const profileEssence = typeof (profile.essence as any) === 'string'
+      ? (profile.essence as any)
+      : (isNewcomer ? (profile.essence as any).newcomer : (profile.essence as any).mature);
+
+    let html = '';
+
+    // 1. Total
+    html += `<div class="rounded-xl border border-brand-200 bg-white/60 p-7 dark:border-brand-800 dark:bg-brand-900/40">`;
+    html += `<div class="text-center">`;
+    html += `<div class="font-serif text-5xl font-bold text-accent-500">${total}</div>`;
+    html += `<div class="mt-1 text-lg font-semibold text-accent-700 dark:text-accent-300">${esc(stage.title)}</div>`;
+    html += `<p class="mx-auto mt-2 max-w-2xl text-sm text-brand-700 dark:text-brand-300">${esc(stage.description)}</p>`;
+    html += `<p class="mt-2 text-xs text-brand-500">${stage.scriptures.map(esc).join(' · ')}</p>`;
+    html += `</div>`;
+
+    // 2. Spheres
+    html += `<div class="my-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">`;
+    for (const sc of sphereScores) {
+      const def = getSphereDef(sc.id)!;
+      const t = (def.title as any)[currentGender];
+      const isCrit = sc.score < def.criticalBelow;
+      const isWeak = sc.score < def.weakBelow;
+      const cls = isCrit ? 'bg-red-100 dark:bg-red-950/30' : isWeak ? 'bg-amber-100 dark:bg-amber-950/30' : 'bg-brand-100 dark:bg-brand-800/60';
+      const numCls = isCrit ? 'text-red-600 dark:text-red-400' : isWeak ? 'text-amber-600 dark:text-amber-400' : 'text-accent-500';
+      html += `<div class="rounded-lg p-3 text-center ${cls}">`;
+      html += `<div class="mb-1 text-xs text-brand-700 dark:text-brand-300">${esc(t)}</div>`;
+      html += `<div class="text-xl font-bold ${numCls}">${sc.score} / 12</div>`;
+      html += `</div>`;
     }
+    html += `</div>`;
 
-    const totalEl = document.getElementById('smt-total-score');
-    const stageEl = document.getElementById('smt-stage-label');
-    const descEl = document.getElementById('smt-stage-desc');
-    if (totalEl) totalEl.textContent = String(total);
-    if (stageEl) stageEl.textContent = stageLabel;
-    if (descEl) descEl.textContent = stageDesc;
-
-    const sphereContainer = document.getElementById('smt-sphere-scores');
-    if (sphereContainer) {
-      let sphereHtml = '';
-      sphereScores.forEach(s => {
-        const isWeak = s.score < 7;
-        sphereHtml += `<div class="rounded-lg p-3 text-center ${isWeak ? 'bg-red-100 dark:bg-red-950/30' : 'bg-brand-100 dark:bg-brand-800/60'}">`;
-        sphereHtml += `<div class="mb-1 text-xs text-brand-700 dark:text-brand-300">${s.name}</div>`;
-        sphereHtml += `<div class="text-xl font-bold ${isWeak ? 'text-red-600 dark:text-red-400' : 'text-accent-500'}">${s.score} / 12</div>`;
-        sphereHtml += `</div>`;
-      });
-      sphereContainer.innerHTML = sphereHtml;
-    }
-
-    // ===== ПРОФИЛЬ =====
-    const profile = determineProfile(total, sphereScores);
-    const profileArea = document.getElementById('smt-profile-area');
-    if (profileArea && profile) {
-      profileArea.innerHTML = `
-        <div class="mt-6 rounded-xl border-l-4 border-accent-500 bg-accent-50 p-5 dark:bg-accent-950/30">
-          <p class="text-xs uppercase tracking-wide text-accent-600 dark:text-accent-400">Ваш типовой профиль</p>
-          <h3 class="mt-1 font-serif text-xl font-bold text-brand-950 dark:text-brand-50">${profile.title}</h3>
-          <p class="mt-2 text-sm text-brand-700 dark:text-brand-300"><strong>Типичный рисунок:</strong> ${profile.signs}</p>
-          <p class="mt-2 text-sm text-brand-700 dark:text-brand-300"><strong>В чём суть:</strong> ${profile.essence}</p>
-          <p class="mt-2 text-sm text-brand-700 dark:text-brand-300"><strong>Над чем работать:</strong> ${profile.work}</p>
-        </div>
-      `;
-    }
-
-    // ===== СОВЕТЫ ПО СЛАБЫМ СФЕРАМ =====
-    const weakSpheres = sphereScores.filter(s => s.score < 7).sort((a,b) => a.score - b.score).slice(0, 2);
-    const adviceArea = document.getElementById('smt-advice-area');
-    if (adviceArea) {
-      if (weakSpheres.length === 0) {
-        adviceArea.innerHTML = `<div class="mt-4 rounded-lg bg-accent-50 p-4 dark:bg-accent-950/30"><h4 class="mb-2 text-sm font-semibold text-accent-600 dark:text-accent-400">✨ Точка роста</h4><p class="text-sm text-brand-700 dark:text-brand-300">Все сферы выше 7 баллов. Ваша задача — не расслабляться в мелочах и отдавать жизнь для созидания других в Теле Христовом (Еф. 4:16).</p></div>`;
-      } else {
-        const adviceMap = {
-          'Господство духа над разумом': 'Практика «обращения разума к духу» (Рим. 8:6): перед решением или в момент тревоги делайте паузу 10–15 секунд; принимайте Слово молитвенно, а не только как информацию (Ин. 6:63).',
-          'Совесть и власть над плотью': 'Немедленное очищение (1 Ин. 1:9): вечерний 5-минутный аудит совести перед Богом; отказ от самооправдания; умерщвление конкретных импульсов тела верой в крест (Рим. 8:13).',
-          'Сокрушённая воля и стойкость': 'Сокрушение своеволия (Мф. 16:24): передавайте контроль Богу, не требуя немедленных эмоций; просите сделать волю твёрдой против греха и гибкой перед Духом.',
-          'Призвание в семье и отношениях': 'Отношения как школа преобразования (Еф. 5:18–25; Флп. 2:3): прекратите пытаться «исправить» близких силой души; наполняйтесь Духом через Слово и приносите трения в молитву.',
-          'Жизнь в Теле и служение': 'Служение из духа в единстве (Еф. 4:16; Мф. 18:19): не берите дел сверх силы духа; найдите 1–2 зрелых верующих для совместной молитвы и честной подотчётности.',
-          'Господство духа над эмоциями': 'Практика «обращения разума к духу» (Рим. 8:6): в момент эмоциональной волны делайте паузу 10–15 секунд; принимайте Слово молитвенно (Ин. 6:63).',
-          'Совесть, чистота и язык': 'Немедленное очищение (1 Ин. 1:9): вечерний аудит совести; отказ от самооправдания; умерщвление конкретных импульсов тела верой (Рим. 8:13).',
-          'Смирение воли и победа над тревогой': 'Сокрушение своеволия (Мф. 16:24): передавайте контроль Богу; просите волю твёрдой против греха и гибкой перед Духом.',
-          'Жизнь в Теле и плодотворность': 'Служение из духа в единстве (Еф. 4:16; Мф. 18:19): не берите дел сверх силы духа; найдите 1–2 зрелых верующих для совместной молитвы и подотчётности.'
-        };
-        let adviceHtml = '<div class="mt-4 rounded-lg bg-accent-50 p-4 dark:bg-accent-950/30"><h4 class="mb-2 text-sm font-semibold text-accent-600 dark:text-accent-400">🎯 Ваша главная точка роста</h4><ul class="ml-5 list-disc space-y-1 text-sm text-brand-700 dark:text-brand-300">';
-        weakSpheres.forEach(s => {
-          adviceHtml += `<li><strong>${s.name}</strong> (${s.score}/12): ${adviceMap[s.name] || 'Обратитесь к Писанию и молитве в этой сфере.'}</li>`;
-        });
-        adviceHtml += '</ul></div>';
-        adviceArea.innerHTML = adviceHtml;
+    // 3. Profile
+    html += `<div class="mt-6 rounded-xl border-l-4 border-accent-500 bg-accent-50 p-5 dark:bg-accent-950/30">`;
+    html += `<p class="text-xs uppercase tracking-wide text-accent-600 dark:text-accent-400">Ваш типовой профиль</p>`;
+    html += `<h3 class="mt-1 font-serif text-xl font-bold text-brand-950 dark:text-brand-50">${esc(profileTitle)}</h3>`;
+    html += `<p class="mt-2 text-sm text-brand-700 dark:text-brand-300"><strong>В чём суть:</strong> ${esc(profileEssence)}</p>`;
+    html += `<p class="mt-2 text-sm text-brand-700 dark:text-brand-300"><strong>Над чем работать:</strong> ${esc(profile.work)}</p>`;
+    html += `<p class="mt-2 text-xs text-brand-500">${profile.scriptures.map(esc).join(' · ')}</p>`;
+    if (profile.id === '6b') {
+      const weakOne = sphereScores.filter(s => s.score < 8).sort((a, b) => a.score - b.score)[0];
+      if (weakOne) {
+        const def = getSphereDef(weakOne.id)!;
+        const t = (def.title as any)[currentGender];
+        html += `<p class="mt-2 text-sm text-red-700 dark:text-red-300"><strong>Просевшая сфера:</strong> ${esc(t)} (${weakOne.score}/12)</p>`;
       }
     }
+    html += `</div>`;
+
+    // 4. Special scenario
+    if (scenario) {
+      html += `<div class="mt-4 rounded-lg border-l-4 border-amber-500 bg-amber-50 p-4 dark:bg-amber-950/30">`;
+      html += `<p class="font-semibold text-amber-800 dark:text-amber-200">${esc((scenario as any).title)}</p>`;
+      html += `<p class="mt-1 text-sm text-brand-700 dark:text-brand-300">${esc((scenario as any).intro)}</p>`;
+      if ((scenario as any).question) {
+        html += `<p class="mt-2 text-sm italic text-brand-700 dark:text-brand-300">${esc((scenario as any).question)}</p>`;
+      }
+      html += `<p class="mt-2 text-xs text-brand-500">${esc((scenario as any).scripture)}</p>`;
+      html += `</div>`;
+    }
+
+    // 5. Priority block
+    if (priority) {
+      html += `<div class="mt-4 rounded-lg border-l-4 border-red-500 bg-red-50 p-4 dark:bg-red-950/30">`;
+      html += `<p class="font-semibold text-red-800 dark:text-red-200">⚠️ ${esc(priority.title)}</p>`;
+      html += `<p class="mt-1 text-sm text-brand-700 dark:text-brand-300">${esc(priority.text)}</p>`;
+      if ((profile.id === '6' || profile.id === '6b') && priority.warnIfProfile6) {
+        html += `<p class="mt-2 text-sm font-semibold text-red-700 dark:text-red-300">${esc(priority.warnIfProfile6)}</p>`;
+      }
+      html += `</div>`;
+    }
+
+    // 6. Stage advice
+    const stageAdvice = (data.teaching.stageAdvice as any)[stage.id];
+    if (stageAdvice) {
+      html += `<div class="mt-6 rounded-xl border border-brand-200 bg-white/60 p-5 dark:border-brand-800 dark:bg-brand-900/40">`;
+      html += `<h4 class="font-serif text-lg font-bold text-brand-950 dark:text-brand-50">${esc(stageAdvice.title)}</h4>`;
+      for (const item of stageAdvice.items) {
+        html += `<div class="mt-3">`;
+        html += `<p class="font-semibold text-sm text-brand-900 dark:text-brand-100">${esc(item.title)}</p>`;
+        html += `<p class="mt-1 text-sm text-brand-700 dark:text-brand-300">${esc(item.text)}</p>`;
+        html += `<p class="mt-1 text-xs text-brand-500">${item.scriptures.map(esc).join(' · ')}</p>`;
+        html += `</div>`;
+      }
+      html += `</div>`;
+    }
+
+    // 7. Red flags
+    if (redFlags.length > 0) {
+      html += `<div class="mt-6 rounded-xl border-l-4 border-red-500 bg-red-50 p-5 dark:bg-red-950/30">`;
+      html += `<h4 class="font-serif text-lg font-bold text-red-800 dark:text-red-200">🚩 Красные флаги</h4>`;
+      for (const rf of redFlags) {
+        const t = (rf.def.title as any)[currentGender];
+        html += `<div class="mt-3">`;
+        html += `<p class="font-semibold text-sm text-red-800 dark:text-red-200">${esc(t)} — ${rf.score}/12</p>`;
+        html += `<p class="mt-1 text-sm text-brand-700 dark:text-brand-300">${esc(rf.def.redFlagAdvice)}</p>`;
+        html += `</div>`;
+      }
+      html += `</div>`;
+    } else if (weakSpheres.length > 0) {
+      html += `<div class="mt-6 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5 dark:bg-amber-950/30">`;
+      html += `<h4 class="font-serif text-lg font-bold text-amber-800 dark:text-amber-200">🎯 Точки роста</h4>`;
+      for (const ws of weakSpheres) {
+        const def = getSphereDef(ws.id)!;
+        const t = (def.title as any)[currentGender];
+        html += `<div class="mt-3">`;
+        html += `<p class="font-semibold text-sm text-amber-800 dark:text-amber-200">${esc(t)} — ${ws.score}/12</p>`;
+        html += `<p class="mt-1 text-sm text-brand-700 dark:text-brand-300">${esc(def.weakAdvice)}</p>`;
+        html += `</div>`;
+      }
+      html += `</div>`;
+    }
+
+    // 8. Supports
+    if (supports.length > 0) {
+      html += `<div class="mt-6 rounded-xl border-l-4 border-green-500 bg-green-50 p-5 dark:bg-green-950/30">`;
+      html += `<h4 class="font-serif text-lg font-bold text-green-800 dark:text-green-200">💪 Ваши опоры</h4>`;
+      for (const sp of supports) {
+        const def = getSphereDef(sp.id)!;
+        const t = (def.title as any)[currentGender];
+        html += `<div class="mt-3">`;
+        html += `<p class="font-semibold text-sm text-green-800 dark:text-green-200">${esc(t)} — ${sp.score}/12</p>`;
+        html += `<p class="mt-1 text-sm text-brand-700 dark:text-brand-300">${esc(def.supportPraise)}</p>`;
+        html += `</div>`;
+      }
+      html += `</div>`;
+    }
+
+    // 9. Plans 30 days
+    if (plans.length > 0) {
+      html += `<div class="mt-6 rounded-xl border border-brand-200 bg-white/60 p-5 dark:border-brand-800 dark:bg-brand-900/40">`;
+      html += `<h4 class="font-serif text-lg font-bold text-brand-950 dark:text-brand-50">📅 План на 30 дней</h4>`;
+      for (const planId of plans) {
+        const plan = (data.plans30Days as any)[planId];
+        if (!plan) continue;
+        html += `<div class="mt-4">`;
+        html += `<p class="font-semibold text-sm text-accent-700 dark:text-accent-300">${esc(plan.title)}</p>`;
+        html += `<p class="mt-1 text-xs text-brand-500">${plan.scriptures.map(esc).join(' · ')}</p>`;
+        for (const w of plan.weeks) {
+          html += `<div class="mt-3 rounded-md bg-brand-50 p-3 dark:bg-brand-900/30">`;
+          html += `<p class="text-xs font-semibold text-brand-800 dark:text-brand-200">Неделя ${w.week} (дни ${esc(w.days)}) — ${esc(w.title)}</p>`;
+          html += `<p class="mt-1 text-sm text-brand-700 dark:text-brand-300">${esc(w.baseAction)}</p>`;
+          if (currentGender === 'male' && w.maleNote) {
+            html += `<p class="mt-1 text-sm text-brand-700 dark:text-brand-300"><em>Для мужчин:</em> ${esc(w.maleNote)}</p>`;
+          }
+          if (currentGender === 'female' && w.femaleNote) {
+            html += `<p class="mt-1 text-sm text-brand-700 dark:text-brand-300"><em>Для женщин:</em> ${esc(w.femaleNote)}</p>`;
+          }
+          html += `</div>`;
+        }
+        html += `</div>`;
+      }
+      html += `</div>`;
+    }
+
+    // 10. Five laws
+    const laws = data.teaching.fiveLawsOfGrowth;
+    const lawsOpen = (data.display.fiveLawsDefaultExpanded as any)[stage.id] === true;
+    html += `<details class="mt-6 rounded-xl border border-brand-200 bg-white/60 p-5 dark:border-brand-800 dark:bg-brand-900/40" ${lawsOpen ? 'open' : ''}>`;
+    html += `<summary class="cursor-pointer font-serif text-lg font-bold text-brand-950 dark:text-brand-50">📖 ${esc(laws.title)}</summary>`;
+    for (const law of laws.laws) {
+      html += `<div class="mt-3">`;
+      html += `<p class="font-semibold text-sm text-brand-900 dark:text-brand-100">${law.id}. ${esc(law.title)}</p>`;
+      html += `<p class="mt-1 text-sm text-brand-700 dark:text-brand-300">${esc(law.text)}</p>`;
+      html += `<p class="mt-1 text-xs text-brand-500">${law.scriptures.map(esc).join(' · ')}</p>`;
+      html += `</div>`;
+    }
+    html += `</details>`;
+
+    // 11. Emergency guide
+    const em = data.teaching.emergencyGuide;
+    html += `<details class="mt-6 rounded-xl border border-brand-200 bg-white/60 p-5 dark:border-brand-800 dark:bg-brand-900/40">`;
+    html += `<summary class="cursor-pointer font-serif text-lg font-bold text-brand-950 dark:text-brand-50">🆘 ${esc(em.title)}</summary>`;
+    for (const st of em.steps) {
+      html += `<div class="mt-3">`;
+      html += `<p class="font-semibold text-sm text-brand-900 dark:text-brand-100">${esc(st.title)}</p>`;
+      html += `<p class="mt-1 text-sm text-brand-700 dark:text-brand-300">${esc(st.text)}</p>`;
+      html += `<p class="mt-1 text-xs text-brand-500">${st.scriptures.map(esc).join(' · ')}</p>`;
+      html += `</div>`;
+    }
+    html += `</details>`;
+
+    // 12. Previous comparison
+    if (comparison && data.meta.features.showPreviousResult) {
+      const sign = comparison.delta > 0 ? '+' : '';
+      html += `<div class="mt-6 rounded-lg bg-brand-50 p-4 dark:bg-brand-900/30">`;
+      html += `<p class="text-sm text-brand-700 dark:text-brand-300">`;
+      html += `Предыдущий результат от ${esc(formatDate(comparison.prevDate))}: <strong>${comparison.prevTotal}</strong> → сейчас <strong>${total}</strong> (${sign}${comparison.delta})`;
+      html += `</p></div>`;
+    }
+
+    // 13. PDF button
+    html += `<div class="mt-6 flex justify-center no-print">`;
+    html += `<button type="button" id="smt-pdf-btn" class="smt-btn-primary">📄 Скачать PDF</button>`;
+    html += `</div>`;
+
+    html += `<p class="mt-6 text-center text-sm text-brand-500 dark:text-brand-500">`;
+    html += `Основано на 1 Кор. 2:14–15; 3:1–3; 1 Ин. 2:12–14; Евр. 4:12; 1 Фес. 5:23`;
+    html += `</p>`;
+
+    html += `</div>`;
 
     const resultEl = document.getElementById('smt-result');
     if (resultEl) {
+      resultEl.innerHTML = html;
       resultEl.classList.add('visible');
-      resultEl.scrollIntoView({ behavior: 'smooth' });
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('smt-pdf-btn')?.addEventListener('click', () => window.print());
     }
   }
 
-  function resetTest() {
-    document.querySelectorAll('#smt-root input[type="radio"]').forEach(r => { r.checked = false; });
-    document.getElementById('smt-result')?.classList.remove('visible');
-  }
-
-  // ========== ИНИЦИАЛИЗАЦИЯ ==========
-  function initSmt() {
+  function init() {
     if (!document.getElementById('smt-root')) return;
-    renderQuestions('men');
-    renderQuestions('women');
-
     document.querySelectorAll('#smt-root .smt-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      btn.addEventListener('click', () => {
+        currentGender = (btn as HTMLElement).dataset.tab as Gender;
+        document.querySelectorAll('#smt-root .smt-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('smt-test-male')?.classList.toggle('hidden', currentGender !== 'male');
+        document.getElementById('smt-test-female')?.classList.toggle('hidden', currentGender !== 'female');
+      });
     });
-    document.getElementById('smt-calc')?.addEventListener('click', calculateResult);
-    document.getElementById('smt-reset')?.addEventListener('click', resetTest);
+    document.getElementById('smt-start-btn')?.addEventListener('click', startTest);
+    document.getElementById('smt-calc')?.addEventListener('click', renderResult);
+    document.getElementById('smt-reset')?.addEventListener('click', () => {
+      if (confirm('Сбросить все ответы?')) location.reload();
+    });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSmt);
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    initSmt();
+    init();
   }
 </script>
